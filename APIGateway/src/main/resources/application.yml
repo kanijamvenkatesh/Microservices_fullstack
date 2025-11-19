@@ -1,0 +1,62 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: API-GATEWAY
+
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        # Customer Service
+        - id: customer-service
+          uri: lb://CUSTOMER-SERVICE
+          predicates:
+            - Path=/customers/**
+          filters:
+            - StripPrefix=0
+            - JwtGatewayFilter
+
+        # Product Service
+        - id: product-service
+          uri: lb://PRODUCT-SERVICE
+          predicates:
+            - Path=/products/**
+          filters:
+            - StripPrefix=0
+            - JwtGatewayFilter
+
+        # Order Service
+        - id: order-service
+          uri: lb://ORDER-SERVICE
+          predicates:
+            - Path=/order/**
+          filters:
+            - StripPrefix=0
+            - JwtGatewayFilter
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    hostname: localhost
+    prefer-ip-address: true
+  # ⬇ Heartbeat / lease settings
+  lease-renewal-interval-in-seconds: 5       # how often API Gateway sends heartbeat
+  lease-expiration-duration-in-seconds: 10   # how long Eureka waits before marking DOWN
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    com.venky: DEBUG
+
+jwt:
+  # ✅ Must match your microservices exactly
+  secret: "MyUltraSecureJWTSecretKey_1234567890_!@#"

@@ -1,0 +1,53 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: ORDER-SERVICE
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/order_db2?createDatabaseIfNotExist=true
+    username: root
+    password: mysql
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  cloud:
+    compatibility-verifier:
+      enabled: false
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    hostname: localhost
+    prefer-ip-address: true
+  # ⬇ Heartbeat / lease settings
+  lease-renewal-interval-in-seconds: 5       # how often the service sends heartbeat
+  lease-expiration-duration-in-seconds: 10   # how long Eureka waits before marking DOWN
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    org.springframework: INFO
+    com.venky: DEBUG
+
+jwt:
+  # ✅ Must match API-GATEWAY exactly
+  secret: "MyUltraSecureJWTSecretKey_1234567890_!@#"
+
