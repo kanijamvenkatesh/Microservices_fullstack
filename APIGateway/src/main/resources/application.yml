@@ -11,33 +11,53 @@ spring:
         locator:
           enabled: true
           lower-case-service-id: true
+
       routes:
-        # Customer Service
+
+        # AUTH SERVICE (NO JWT)
+        - id: auth-service
+          uri: lb://AUTH-SERVICE
+          predicates:
+            - Path=/auth/**
+          filters:
+            - StripPrefix=0
+
+        # CUSTOMER SERVICE
         - id: customer-service
           uri: lb://CUSTOMER-SERVICE
           predicates:
-            - Path=/customers/**
+            - Path=/customer-service/**
           filters:
-            - StripPrefix=0
+            - StripPrefix=1
             - JwtGatewayFilter
 
-        # Product Service
+        # PRODUCT SERVICE
         - id: product-service
           uri: lb://PRODUCT-SERVICE
           predicates:
-            - Path=/products/**
+            - Path=/product-service/**
           filters:
-            - StripPrefix=0
+            - StripPrefix=1
             - JwtGatewayFilter
 
-        # Order Service
+        # ORDER SERVICE
         - id: order-service
           uri: lb://ORDER-SERVICE
           predicates:
-            - Path=/order/**
+            - Path=/order-service/**
           filters:
-            - StripPrefix=0
+            - StripPrefix=1
             - JwtGatewayFilter
+
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - http://localhost:3000
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
 
 eureka:
   client:
@@ -45,12 +65,12 @@ eureka:
       defaultZone: http://localhost:8761/eureka/
     register-with-eureka: true
     fetch-registry: true
+
   instance:
     hostname: localhost
     prefer-ip-address: true
-  # ⬇ Heartbeat / lease settings
-  lease-renewal-interval-in-seconds: 5       # how often API Gateway sends heartbeat
-  lease-expiration-duration-in-seconds: 10   # how long Eureka waits before marking DOWN
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 10
 
 logging:
   level:
@@ -58,5 +78,6 @@ logging:
     com.venky: DEBUG
 
 jwt:
-  # ✅ Must match your microservices exactly
   secret: "MyUltraSecureJWTSecretKey_1234567890_!@#"
+
+

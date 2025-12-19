@@ -1,32 +1,29 @@
 package com.venky.orderEntity;
 
-
-
-import com.venky.entity.Customer;
-import com.venky.entity.Product;
-
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
 @Data
+@Table(name = "orderr")   // optional but good practice
 public class Orderr {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @Column(name = "product_name")
     private String productName;
+
+    @Column(name = "quantity")
     private Integer quantity;
+
+    @Column(name = "price")
     private Double price;
-//    @Column(name = "customer_id")
-    private Integer customerId; 
-//    @Column(name = "product_id")
-    private Integer productId; 
-    
+
+    @Column(name = "customer_id")
+    private Integer customerId;
+
+    @Column(name = "product_id")
+    private Integer productId;
 }

@@ -1,13 +1,11 @@
 package com.venky;
 
-
-
 import java.util.Map;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import com.venky.JwtUtil; // same JwtUtil you created
+import com.venky.JwtUtil;
 
+@CrossOrigin(origins = "*", allowedHeaders = "*")
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
@@ -17,7 +15,9 @@ public class AuthController {
 
     @PostMapping("/login")
     public String login(@RequestBody Map<String, String> body) {
-        return jwtUtil.generateToken(body.get("username"), body.get("role"));
+        String username = body.get("username");
+        String role = body.get("role");
+        String password=body.get("password");
+        return jwtUtil.generateToken(username, role,password);
     }
-
 }

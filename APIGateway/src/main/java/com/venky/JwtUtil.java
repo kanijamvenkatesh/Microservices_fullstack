@@ -20,7 +20,7 @@ public class JwtUtil {
         this.key = Keys.hmacShaKeyFor(secret.getBytes());
     }
 
-    public String generateToken(String username, String role) {
+    public String generateToken(String username, String role, String password) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("role", role);
 

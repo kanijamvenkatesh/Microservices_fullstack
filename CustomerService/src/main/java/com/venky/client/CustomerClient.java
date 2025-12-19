@@ -12,7 +12,4 @@ public interface CustomerClient {
 
     @GetMapping("/customers/findById/{id}")
     CustomerDTO getCustomerById(@PathVariable("id") Integer id);
-
-    @GetMapping("/customers/{id}")
-    Customer findById(@PathVariable("id") Integer id);
 }

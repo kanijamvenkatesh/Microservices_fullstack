@@ -20,6 +20,11 @@ spring:
     compatibility-verifier:
       enabled: false
 
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
 eureka:
   client:
     register-with-eureka: true
@@ -45,5 +50,4 @@ logging:
     com.venky: DEBUG
 
 jwt:
-  # ✅ Must match API-GATEWAY secret exactly
   secret: "MyUltraSecureJWTSecretKey_1234567890_!@#"

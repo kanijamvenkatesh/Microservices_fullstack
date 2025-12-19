@@ -10,8 +10,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.venky.customerservice.CustomerService;
 import com.venky.entity.Customer;
-import com.venky.service.CustomerService;
 
 @RestController
 @RequestMapping("/customers")
@@ -34,11 +34,15 @@ public class CustomerController {
 	public List<Customer> getAll(){
 		return cs.getAllCustomers();
 	}
-	
-	@GetMapping("/findById/{id}")
+	@GetMapping("/{id}")
 	public Customer getById(@PathVariable Integer id) {
-		return cs.findById(id);
+	    return cs.getCustomerById(id);
 	}
+
 	
+	@GetMapping("/findByUsername/{username}")
+	public Customer getByUsername(@PathVariable String username) {
+	    return cs.findByUsername(username);
+	}
 
 }

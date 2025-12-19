@@ -1,43 +1,76 @@
 package com.venky.controller;
 
-import java.util.*;
-
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.venky.entity.Product;
-import com.venky.service.ProductService;
+import com.venky.productservice.ProductService;
 
 @RestController
 @RequestMapping("/products")
 public class ProductController {
 
-	@Autowired
-	ProductService ps;
+    @Autowired
+    private ProductService ps;
 
-    @GetMapping("/test")
-    public String test() {
-        return "Product Service is working  and protected by JWT!";
+    // ADD PRODUCT
+    @PostMapping("/add")
+    public ResponseEntity<?> addProduct(
+            @RequestParam String name,
+            @RequestParam Double price,
+            @RequestParam("image") MultipartFile image) {
+
+        try {
+            Product saved = ps.saveProduct(name, price, image);
+            return ResponseEntity.ok(saved);
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body("Error: " + e.getMessage());
+        }
     }
 
-	@PostMapping("/add")
-	public Product add(@RequestBody Product p) {
-		return ps.save(p);
-	}
+    // GET ALL
+    @GetMapping("/all")
+    public List<Product> getAll() {
+        return ps.getAllProducts();
+    }
 
-	@GetMapping("/all")
-	public List<Product> getAll() {
-		return ps.getAllProducts();
-	}
-	
-	@GetMapping("/findById/{id}")
-	public Product findById(@PathVariable Integer id) {
-		return ps.findById(id);
-	}
-	
+    // GET BY ID
+    @GetMapping("/findById/{id}")
+    public Product findById(@PathVariable Integer id) {
+        return ps.findById(id);
+    }
+
+    // DELETE PRODUCT
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<?> deleteProduct(@PathVariable Integer id) {
+        try {
+            boolean deleted = ps.deleteProduct(id);
+            if (deleted) return ResponseEntity.ok("Product deleted successfully!");
+            else return ResponseEntity.status(404).body("Product not found!");
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body(e.getMessage());
+        }
+    }
+
+    // UPDATE PRODUCT
+    @PutMapping("/update/{id}")
+    public ResponseEntity<?> updateProduct(
+            @PathVariable Integer id,
+            @RequestParam String name,
+            @RequestParam Double price,
+            @RequestParam(required = false, value = "image") MultipartFile image) {
+
+        try {
+            Product updated = ps.updateProduct(id, name, price, image);
+            return ResponseEntity.ok(updated);
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body(e.getMessage());
+        }
+    }
 }
+
+
+
