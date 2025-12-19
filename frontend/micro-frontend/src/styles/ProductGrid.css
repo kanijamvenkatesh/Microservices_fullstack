@@ -1,0 +1,41 @@
+.product-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 40px 20px;
+  flex-wrap: wrap;
+}
+
+.product-card {
+  background: white;
+  width: 280px;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.product-card h2 {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.price {
+  font-size: 20px;
+  color: #b12704;
+  font-weight: bold;
+}
+
+.add-btn {
+  background: #ffd814;
+  border: 1px solid #f7ca00;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.add-btn:hover {
+  background: #f7ca00;
+}
