@@ -1,0 +1,76 @@
+.footer {
+  background: #870606;
+  color: #bdb0b0;
+  margin-top: 40px;
+  padding: 40px 0 0 0;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  padding: 20px 40px;
+}
+
+.footer-section {
+  width: 250px;
+  margin-bottom: 20px;
+}
+
+.footer-section h3,
+.footer-section h4 {
+  color: #ff9900;
+  margin-bottom: 12px;
+}
+
+.footer-section p {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.social-icons a {
+  margin-right: 15px;
+  font-size: 22px;
+  color: white;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #ff9900;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #333;
+  padding: 15px 0;
+  font-size: 14px;
+  color: #ccc;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-section {
+    width: 100%;
+  }
+}
+
+.footer {
+  background: #800000;      /* your footer color */
+  padding: 50px 20px;
+  color: white;
+
+  /* Curves on top and bottom */
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+
+  margin: 80px 20px 20px;   /* gap from products */
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+}
+

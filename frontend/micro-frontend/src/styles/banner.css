@@ -1,0 +1,14 @@
+.banner {
+  width: 100%;
+  margin:0;                 /* remove outside spacing */
+  padding:10;
+   border-radius: 2; 
+}
+
+.banner img {
+  width: 100%;               /* full width */
+  height: 680px;
+  object-fit: cover;
+  display: block;            /* removes white gaps under image */
+  border-radius: 6;          /* remove corner rounding if you want full edge look */
+}

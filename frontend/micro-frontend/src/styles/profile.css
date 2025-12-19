@@ -1,0 +1,49 @@
+/* FULL GREEN BACKGROUND */
+.profile-page {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(to bottom right, #a8ff78, #78ffd6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0;
+}
+
+/* CARD — LIGHT RED/PINK */
+.profile-card {
+  background: #ffe5e5; /* Light red / pink */
+  width: 60%;
+  max-width: 750px;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* TITLE */
+.profile-title {
+  text-align: center;
+  font-size: 32px;
+  color: #b30000;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+/* ROWS */
+.profile-row {
+  margin: 18px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ffb3b3;
+  font-size: 20px;
+}
+
+.profile-row span {
+  font-weight: bold;
+  color: #660000;
+}
+
+/* SMOOTH ANIMATION */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
